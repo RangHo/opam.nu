@@ -1,10 +1,12 @@
 export-env {
-  $env.OPAM_SHELL = "nu"
-  let opam_hook = {
-    condition: { "OPAM_SHELL" in $env }
-    code: { update-opam-env }
+  if (which opam | is-not-empty) {
+    $env.OPAM_SHELL = "nu"
+    let opam_hook = {
+      condition: { "OPAM_SHELL" in $env }
+      code: { update-opam-env }
+    }
+    add-hook hooks.pre_prompt $opam_hook
   }
-  add-hook hooks.pre_prompt $opam_hook
 }
 
 def --env add-hook [field: cell-path new_hook: any] {
